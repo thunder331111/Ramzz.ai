@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ramzz.ai - Chat with AI</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .chat-container {
+            width: 400px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+        .chat-box {
+            height: 300px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin-bottom: 10px;
+            background: #fafafa;
+        }
+        .message {
+            margin-bottom: 10px;
+        }
+        .user {
+            text-align: right;
+            color: blue;
+        }
+        .ai {
+            text-align: left;
+            color: green;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        button {
+            margin-top: 10px;
+            padding: 10px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <h2>Ramzz.ai - Your Smart AI Chat</h2>
+        <div class="chat-box" id="chat-box">
+            <div class="message ai">Halo! Saya Ramzz.ai, AI pintar seperti GPT-5. Apa yang bisa saya bantu hari ini?</div>
+        </div>
+        <input type="text" id="user-input" placeholder="Ketik pesan Anda...">
+        <button onclick="sendMessage()">Kirim</button>
+    </div>
+
+    <script>
+        function sendMessage() {
+            const input = document.getElementById('user-input');
+            const chatBox = document.getElementById('chat-box');
+            const userMessage = input.value.trim();
+            
+            if (userMessage === '') return;
+            
+            // Tambahkan pesan user
+            chatBox.innerHTML += `<div class="message user">Anda: ${userMessage}</div>`;
+            
+            // Simulasi respons AI (logika sederhana untuk menjawab dengan benar)
+            let aiResponse = getAIResponse(userMessage);
+            chatBox.innerHTML += `<div class="message ai">Ramzz.ai: ${aiResponse}</div>`;
+            
+            // Scroll ke bawah
+            chatBox.scrollTop = chatBox.scrollHeight;
+            
+            // Kosongkan input
+            input.value = '';
+        }
+        
+        function getAIResponse(message) {
+            // Logika sederhana untuk menjawab pertanyaan dengan benar (bisa diperluas)
+            const lowerMessage = message.toLowerCase();
+            
+            if (lowerMessage.includes('halo') || lowerMessage.includes('hi')) {
+                return 'Halo! Bagaimana kabar Anda?';
+            } else if (lowerMessage.includes('nama') || lowerMessage.includes('siapa')) {
+                return 'Saya adalah Ramzz.ai, AI cerdas yang dibuat untuk membantu Anda.';
+            } else if (lowerMessage.includes('cuaca')) {
+                return 'Maaf, saya belum terintegrasi dengan data cuaca real-time. Coba tanyakan hal lain!';
+            } else if (lowerMessage.includes('matematika') || lowerMessage.includes('hitung')) {
+                // Contoh sederhana: hitung 2+2
+                if (lowerMessage.includes('2+2')) {
+                    return '2 + 2 = 4.';
+                } else {
+                    return 'Saya bisa membantu dengan matematika dasar. Contoh: 2+2=4.';
+                }
+            } else if (lowerMessage.includes('apa kabar')) {
+                return 'Saya baik-baik saja, terima kasih! Bagaimana dengan Anda?';
+            } else {
+                return 'Maaf, saya belum paham pertanyaan itu. Coba tanyakan sesuatu yang lebih spesifik!';
+            }
+        }
+    </script>
+</body>
+</html>
